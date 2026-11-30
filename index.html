@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1D4ED8">
+    <title>AGENDA DE MISSÕES - BANDA CRISTO CONDUZ</title>
+    <style>
+        /* RESET E REGRAS GLOBAIS: 100% LETRA MAIÚSCULA */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            text-transform: uppercase !important;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --royal-bg: #0B173D;
+            --royal-surface: #13255E;
+            --royal-card: #172E73;
+            --royal-primary: #1D4ED8;
+            --royal-bright: #2563EB;
+            --royal-border: #3B82F6;
+            --royal-light: #93C5FD;
+            --gold-accent: #FACC15;
+            --gold-hover: #FDE047;
+            --white: #FFFFFF;
+            --danger: #EF4444;
+            --whatsapp: #22C55E;
+        }
+
+        body {
+            background-color: var(--royal-bg);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--royal-surface);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        /* CABEÇALHO SIMPLES EM AZUL ROYAL */
+        header {
+            background: linear-gradient(180deg, #1D4ED8 0%, #1E3A8A 100%);
+            padding: 22px 16px 18px;
+            text-align: center;
+            border-bottom: 2px solid var(--royal-border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        header h1 {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: var(--gold-accent);
+            margin-top: 4px;
+        }
+
+        main {
+            flex: 1;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* LISTA DE MISSÕES */
+        #lista-missoes {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .estado-vazio {
+            background-color: var(--royal-card);
+            border: 2px dashed var(--royal-border);
+            border-radius: 16px;
+            padding: 28px 16px;
+            text-align: center;
+        }
+
+        .estado-vazio p {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .estado-vazio span {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--royal-light);
+            margin-top: 6px;
+        }
+
+        /* CARD DE MISSÃO */
+        .missao-card {
+            position: relative;
+            background-color: var(--royal-card);
+            border: 2px solid var(--royal-border);
+            border-radius: 18px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* BLOCO DE DATA EM GRANDE EVIDÊNCIA */
+        .data-badge {
+            width: 82px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+            border: 2px solid #60A5FA;
+            border-radius: 14px;
+            padding: 8px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .data-mes {
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--gold-accent);
+            line-height: 1;
+        }
+
+        .data-dia {
+            font-size: 2.15rem;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.05;
+            margin: 3px 0;
+        }
+
+        .data-semana {
+            font-size: 0.68rem;
+            font-weight: 900;
+            background-color: rgba(11, 23, 61, 0.75);
+            color: var(--white);
+            padding: 2px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.05em;
+        }
+
+        /* DETALHES DA MISSÃO (LOCAL E HORA) */
+        .missao-info {
+            flex: 1;
+            min-width: 0;
+            padding-right: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .missao-local {
+            font-size: 0.98rem;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.25;
+            word-wrap: break-word;
+        }
+
+        .missao-hora-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .missao-hora-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: var(--royal-bg);
+            border: 1px solid var(--royal-border);
+            color: var(--gold-accent);
+            font-size: 0.8rem;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        /* MENU DISCRETO DE 2 PONTINHOS VERTICAIS */
+        .menu-wrapper {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 5;
+        }
+
+        .btn-pontinhos {
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: transparent;
+            color: rgba(147, 197, 253, 0.65);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .btn-pontinhos:active,
+        .btn-pontinhos:hover {
+            background-color: rgba(37, 99, 235, 0.35);
+            color: var(--white);
+        }
+
+        .menu-dropdown {
+            display: none;
+            position: absolute;
+            top: 36px;
+            right: 0;
+            width: 132px;
+            background-color: #091230;
+            border: 2px solid var(--royal-border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            z-index: 20;
+        }
+
+        .menu-dropdown.aberto {
+            display: block;
+        }
+
+        .menu-dropdown button {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 0.78rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: block;
+        }
+
+        .menu-dropdown button.opt-editar {
+            color: var(--white);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .menu-dropdown button.opt-editar:active {
+            background-color: var(--royal-primary);
+        }
+
+        .menu-dropdown button.opt-excluir {
+            color: #FCA5A5;
+        }
+
+        .menu-dropdown button.opt-excluir:active {
+            background-color: rgba(239, 68, 68, 0.25);
+        }
+
+        /* BOTÃO PRINCIPAL + ADICIONAR MISSÃO */
+        .btn-adicionar {
+            width: 100%;
+            background-color: var(--gold-accent);
+            color: #0B173D;
+            border: 2px solid #FEF08A;
+            border-radius: 16px;
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-adicionar:active {
+            transform: scale(0.98);
+            background-color: var(--gold-hover);
+        }
+
+        /* SEÇÃO COMPARTILHAR AGENDA COM A BANDA */
+        .secao-compartilhar {
+            background-color: var(--royal-card);
+            border: 2px solid var(--royal-border);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .secao-compartilhar h2 {
+            font-size: 0.88rem;
+            font-weight: 900;
+            color: var(--gold-accent);
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #texto-compartilhar {
+            width: 100%;
+            min-height: 150px;
+            background-color: var(--royal-bg);
+            border: 2px solid var(--royal-primary);
+            border-radius: 12px;
+            padding: 12px;
+            color: var(--white);
+            font-size: 0.78rem;
+            font-weight: 700;
+            line-height: 1.45;
+            resize: vertical;
+            outline: none;
+        }
+
+        #texto-compartilhar:focus {
+            border-color: var(--gold-accent);
+        }
+
+        .botoes-compartilhar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-whatsapp,
+        .btn-copiar {
+            border: none;
+            border-radius: 12px;
+            padding: 14px 10px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: #052E16;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-whatsapp:active {
+            transform: scale(0.98);
+        }
+
+        .btn-copiar {
+            background-color: var(--royal-primary);
+            color: var(--white);
+            border: 2px solid var(--royal-border);
+        }
+
+        .btn-copiar:active {
+            transform: scale(0.98);
+            background-color: var(--royal-bright);
+        }
+
+        /* MODAL (INICIALMENTE DISPLAY: NONE PARA NUNCA BLOQUEAR TOQUES) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(5, 11, 31, 0.88);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 420px;
+            background-color: var(--royal-surface);
+            border: 2px solid var(--royal-border);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.4);
+            padding-bottom: 12px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--gold-accent);
+        }
+
+        .btn-fechar-x {
+            background-color: var(--royal-bg);
+            color: var(--white);
+            border: 1px solid var(--royal-border);
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .campo-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .campo-grupo label {
+            font-size: 0.75rem;
+            font-weight: 900;
+            color: var(--royal-light);
+            letter-spacing: 0.04em;
+        }
+
+        .campo-grupo input {
+            width: 100%;
+            background-color: var(--royal-bg);
+            border: 2px solid var(--royal-primary);
+            border-radius: 12px;
+            padding: 13px 14px;
+            color: var(--white);
+            font-size: 0.95rem;
+            font-weight: 800;
+            outline: none;
+            color-scheme: dark;
+        }
+
+        .campo-grupo input:focus {
+            border-color: var(--gold-accent);
+        }
+
+        .campo-grupo input::placeholder {
+            color: rgba(147, 197, 253, 0.4);
+        }
+
+        .modal-acoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-cancelar {
+            background-color: var(--royal-bg);
+            color: var(--royal-light);
+            border: 2px solid var(--royal-border);
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .btn-salvar {
+            background-color: var(--gold-accent);
+            color: #0B173D;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .btn-salvar:active {
+            background-color: var(--gold-hover);
+        }
+
+        .btn-excluir-confirm {
+            background-color: var(--danger);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* NOTIFICAÇÃO FLUTUANTE (TOAST) */
+        #toast {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--gold-accent);
+            color: #0B173D;
+            border: 2px solid var(--white);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            z-index: 200;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- CABEÇALHO SIMPLES -->
+        <header>
+            <h1>BANDA CRISTO CONDUZ</h1>
+            <p>AGENDA DE MISSÕES</p>
+        </header>
+
+        <main>
+            <!-- LISTA DE MISSÕES -->
+            <section id="lista-missoes" aria-label="LISTA DE MISSÕES"></section>
+
+            <!-- BOTÃO + ADICIONAR MISSÃO 100% FUNCIONAL -->
+            <button
+                type="button"
+                id="btn-nova-missao"
+                class="btn-adicionar"
+                onclick="abrirModalNovaMissao()"
+            >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>+ ADICIONAR MISSÃO</span>
+            </button>
+
+            <!-- CAMPO INFERIOR PARA COMPARTILHAR COM A BANDA -->
+            <section class="secao-compartilhar" aria-label="COMPARTILHAR AGENDA COM A BANDA">
+                <h2>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    COMPARTILHAR AGENDA COM A BANDA
+                </h2>
+
+                <textarea id="texto-compartilhar" aria-label="TEXTO DA AGENDA PARA COMPARTILHAR"></textarea>
+
+                <div class="botoes-compartilhar">
+                    <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">
+                        ENVIAR NO WHATSAPP
+                    </button>
+                    <button type="button" id="btn-copiar-texto" class="btn-copiar" onclick="copiarTextoAgenda()">
+                        COPIAR TEXTO
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL NOVA MISSÃO / EDITAR MISSÃO (DISPLAY: NONE POR PADRÃO) -->
+    <div id="modal-missao" class="modal-overlay" style="display: none;" onclick="fecharModalSeClicarFora(event, 'modal-missao')">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="titulo-modal">NOVA MISSÃO</h3>
+                <button type="button" class="btn-fechar-x" onclick="fecharModalMissao()">X</button>
+            </div>
+
+            <input type="hidden" id="campo-id" value="">
+
+            <div class="campo-grupo">
+                <label for="campo-data">DATA</label>
+                <input type="date" id="campo-data">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="campo-local">LOCAL DO EVENTO</label>
+                <input
+                    type="text"
+                    id="campo-local"
+                    placeholder="EX: IGREJA CENTRAL - SANTARÉM"
+                    oninput="this.value = this.value.toUpperCase()"
+                >
+            </div>
+
+            <div class="campo-grupo">
+                <label for="campo-hora">HORA</label>
+                <input type="time" id="campo-hora">
+            </div>
+
+            <div class="modal-acoes">
+                <button type="button" class="btn-cancelar" onclick="fecharModalMissao()">
+                    CANCELAR
+                </button>
+                <button type="button" class="btn-salvar" onclick="salvarMissao()">
+                    SALVAR MISSÃO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO (DISPLAY: NONE POR PADRÃO) -->
+    <div id="modal-excluir" class="modal-overlay" style="display: none;" onclick="fecharModalSeClicarFora(event, 'modal-excluir')">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>EXCLUIR MISSÃO</h3>
+                <button type="button" class="btn-fechar-x" onclick="fecharModalExcluir()">X</button>
+            </div>
+            <p id="texto-confirmar-exclusao" style="font-size: 0.85rem; font-weight: 800; line-height: 1.4; color: #FFFFFF;"></p>
+            <div class="modal-acoes">
+                <button type="button" class="btn-cancelar" onclick="fecharModalExcluir()">
+                    CANCELAR
+                </button>
+                <button type="button" class="btn-excluir-confirm" onclick="confirmarExclusao()">
+                    EXCLUIR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AVISO FLUTUANTE -->
+    <div id="toast"></div>
+
+    <script>
+        var CHAVE_STORAGE = 'AGENDA_MISSOES_BANDA_CRISTO_CONDUZ_V2';
+
+        // 3 MISSÕES DE EXEMPLO INICIAIS CASO O LOCALSTORAGE ESTEJA VAZIO
+        var MISSOES_INICIAIS = [
+            {
+                id: 'M1',
+                data: '2026-12-06',
+                local: 'IGREJA ASSEMBLEIA DE DEUS - TEMPLO CENTRAL',
+                hora: '19:30'
+            },
+            {
+                id: 'M2',
+                data: '2026-12-12',
+                local: 'CONGRESSO JOVEM - PRAÇA DA MATRIZ',
+                hora: '20:00'
+            },
+            {
+                id: 'M3',
+                data: '2026-12-20',
+                local: 'CULTO DE LOUVOR E ADORAÇÃO - BAIRRO AEROPORTO VELHO',
+                hora: '19:00'
+            }
+        ];
+
+        var listaMissoes = [];
+        var idParaExcluir = null;
+        var timerToast = null;
+
+        function carregarDados() {
+            try {
+                var salvo = localStorage.getItem(CHAVE_STORAGE);
+                if (salvo) {
+                    var parsed = JSON.parse(salvo);
+                    if (Array.isArray(parsed)) {
+                        listaMissoes = parsed.map(function (item) {
+                            return {
+                                id: String(item.id || Date.now()),
+                                data: String(item.data || ''),
+                                local: String(item.local || '').toUpperCase(),
+                                hora: String(item.hora || '')
+                            };
+                        });
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error(e);
+            }
+            listaMissoes = MISSOES_INICIAIS.slice();
+            salvarDadosStorage();
+        }
+
+        function salvarDadosStorage() {
+            try {
+                localStorage.setItem(CHAVE_STORAGE, JSON.stringify(listaMissoes));
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function ordenarMissoes() {
+            listaMissoes.sort(function (a, b) {
+                var chaveA = (a.data || '9999-99-99') + ' ' + (a.hora || '99:99');
+                var chaveB = (b.data || '9999-99-99') + ' ' + (b.hora || '99:99');
+                return chaveA.localeCompare(chaveB);
+            });
+        }
+
+        function formatarPartesData(dataStr) {
+            if (!dataStr || dataStr.indexOf('-') === -1) {
+                return { mes: '---', dia: '--', semana: '---', dataCompleta: 'SEM DATA' };
+            }
+            var partes = dataStr.split('-');
+            var ano = parseInt(partes[0], 10);
+            var mes = parseInt(partes[1], 10);
+            var dia = parseInt(partes[2], 10);
+
+            var meses = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+            var diasSemana = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+
+            var objData = new Date(ano, mes - 1, dia);
+            var diaFormatado = dia < 10 ? '0' + dia : String(dia);
+            var mesFormatado = mes < 10 ? '0' + mes : String(mes);
+
+            return {
+                mes: meses[mes - 1] || '---',
+                dia: diaFormatado,
+                semana: diasSemana[objData.getDay()] || '---',
+                dataCompleta: diaFormatado + '/' + mesFormatado + '/' + ano
+            };
+        }
+
+        function escaparHtml(texto) {
+            return String(texto || '')
+                .toUpperCase()
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderizarAgenda() {
+            ordenarMissoes();
+            var container = document.getElementById('lista-missoes');
+            if (!container) return;
+
+            if (listaMissoes.length === 0) {
+                container.innerHTML =
+                    '<div class="estado-vazio">' +
+                    '<p>NENHUMA MISSÃO CADASTRADA</p>' +
+                    '<span>TOQUE EM "+ ADICIONAR MISSÃO" LOGO ABAIXO.</span>' +
+                    '</div>';
+                atualizarTextoCompartilhar();
+                return;
+            }
+
+            var html = '';
+            for (var i = 0; i < listaMissoes.length; i++) {
+                var m = listaMissoes[i];
+                var d = formatarPartesData(m.data);
+                var localEsc = escaparHtml(m.local);
+                var horaEsc = escaparHtml(m.hora);
+                var idEsc = escaparHtml(m.id);
+
+                html +=
+                    '<article class="missao-card">' +
+                        '<div class="data-badge">' +
+                            '<span class="data-mes">' + d.mes + '</span>' +
+                            '<span class="data-dia">' + d.dia + '</span>' +
+                            '<span class="data-semana">' + d.semana + '</span>' +
+                        '</div>' +
+                        '<div class="missao-info">' +
+                            '<div class="missao-local">' + localEsc + '</div>' +
+                            '<div class="missao-hora-row">' +
+                                '<span class="missao-hora-pill">' +
+                                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                                        '<circle cx="12" cy="12" r="10"></circle>' +
+                                        '<polyline points="12 6 12 12 16 14"></polyline>' +
+                                    '</svg>' +
+                                    horaEsc +
+                                '</span>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="menu-wrapper">' +
+                            '<button type="button" class="btn-pontinhos" aria-label="OPÇÕES" onclick="alternarMenuCard(event, \'' + idEsc + '\')">' +
+                                '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">' +
+                                    '<circle cx="8" cy="5" r="1.6"></circle>' +
+                                    '<circle cx="8" cy="11" r="1.6"></circle>' +
+                                '</svg>' +
+                            '</button>' +
+                            '<div id="dropdown-' + idEsc + '" class="menu-dropdown">' +
+                                '<button type="button" class="opt-editar" onclick="abrirModalEditarMissao(\'' + idEsc + '\')">EDITAR</button>' +
+                                '<button type="button" class="opt-excluir" onclick="abrirModalExcluir(\'' + idEsc + '\')">EXCLUIR</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</article>';
+            }
+
+            container.innerHTML = html;
+            atualizarTextoCompartilhar();
+        }
+
+        function atualizarTextoCompartilhar() {
+            var area = document.getElementById('texto-compartilhar');
+            if (!area) return;
+
+            if (listaMissoes.length === 0) {
+                area.value = 'BANDA CRISTO CONDUZ - AGENDA DE MISSÕES\n\nNENHUMA MISSÃO AGENDADA NO MOMENTO.';
+                return;
+            }
+
+            var linhas = [];
+            for (var i = 0; i < listaMissoes.length; i++) {
+                var m = listaMissoes[i];
+                var d = formatarPartesData(m.data);
+                linhas.push(
+                    (i + 1) + '. ' + d.dataCompleta + ' (' + d.semana + ') - ' + m.hora.toUpperCase() + '\n' +
+                    'LOCAL: ' + m.local.toUpperCase()
+                );
+            }
+
+            area.value = ('BANDA CRISTO CONDUZ - AGENDA DE MISSÕES\n\n' + linhas.join('\n\n')).toUpperCase();
+        }
+
+        /* MENU DE 2 PONTINHOS */
+        function fecharTodosMenus() {
+            var menus = document.querySelectorAll('.menu-dropdown');
+            for (var i = 0; i < menus.length; i++) {
+                menus[i].classList.remove('aberto');
+            }
+        }
+
+        function alternarMenuCard(event, id) {
+            if (event) event.stopPropagation();
+            var menu = document.getElementById('dropdown-' + id);
+            var estavaAberto = menu && menu.classList.contains('aberto');
+            fecharTodosMenus();
+            if (menu && !estavaAberto) {
+                menu.classList.add('aberto');
+            }
+        }
+
+        document.addEventListener('click', function () {
+            fecharTodosMenus();
+        });
+
+        /* ABRIR MODAL NOVA MISSÃO (FUNÇÃO GLOBAL DIRETA) */
+        function abrirModalNovaMissao() {
+            fecharTodosMenus();
+            document.getElementById('titulo-modal').textContent = 'NOVA MISSÃO';
+            document.getElementById('campo-id').value = '';
+
+            var hoje = new Date();
+            var yyyy = hoje.getFullYear();
+            var mm = hoje.getMonth() + 1;
+            var dd = hoje.getDate();
+            var dataHoje = yyyy + '-' + (mm < 10 ? '0' + mm : mm) + '-' + (dd < 10 ? '0' + dd : dd);
+
+            document.getElementById('campo-data').value = dataHoje;
+            document.getElementById('campo-local').value = '';
+            document.getElementById('campo-hora').value = '19:30';
+
+            var modal = document.getElementById('modal-missao');
+            modal.style.display = 'flex';
+        }
+
+        /* ABRIR MODAL EDITAR MISSÃO */
+        function abrirModalEditarMissao(id) {
+            fecharTodosMenus();
+            var encontrada = null;
+            for (var i = 0; i < listaMissoes.length; i++) {
+                if (listaMissoes[i].id === id) {
+                    encontrada = listaMissoes[i];
+                    break;
+                }
+            }
+            if (!encontrada) return;
+
+            document.getElementById('titulo-modal').textContent = 'EDITAR MISSÃO';
+            document.getElementById('campo-id').value = encontrada.id;
+            document.getElementById('campo-data').value = encontrada.data;
+            document.getElementById('campo-local').value = encontrada.local.toUpperCase();
+            document.getElementById('campo-hora').value = encontrada.hora;
+
+            var modal = document.getElementById('modal-missao');
+            modal.style.display = 'flex';
+        }
+
+        function fecharModalMissao() {
+            document.getElementById('modal-missao').style.display = 'none';
+        }
+
+        function fecharModalSeClicarFora(event, modalId) {
+            if (event.target && event.target.id === modalId) {
+                document.getElementById(modalId).style.display = 'none';
+            }
+        }
+
+        /* SALVAR MISSÃO */
+        function salvarMissao() {
+            var id = document.getElementById('campo-id').value.trim();
+            var data = document.getElementById('campo-data').value.trim();
+            var local = document.getElementById('campo-local').value.trim().toUpperCase();
+            var hora = document.getElementById('campo-hora').value.trim().toUpperCase();
+
+            if (!data || !local || !hora) {
+                mostrarAviso('PREENCHA DATA, LOCAL E HORA!');
+                return;
+            }
+
+            if (id) {
+                for (var i = 0; i < listaMissoes.length; i++) {
+                    if (listaMissoes[i].id === id) {
+                        listaMissoes[i] = { id: id, data: data, local: local, hora: hora };
+                        break;
+                    }
+                }
+                mostrarAviso('MISSÃO ATUALIZADA!');
+            } else {
+                listaMissoes.push({
+                    id: 'M' + Date.now(),
+                    data: data,
+                    local: local,
+                    hora: hora
+                });
+                mostrarAviso('MISSÃO ADICIONADA!');
+            }
+
+            salvarDadosStorage();
+            renderizarAgenda();
+            fecharModalMissao();
+        }
+
+        /* EXCLUIR MISSÃO */
+        function abrirModalExcluir(id) {
+            fecharTodosMenus();
+            var encontrada = null;
+            for (var i = 0; i < listaMissoes.length; i++) {
+                if (listaMissoes[i].id === id) {
+                    encontrada = listaMissoes[i];
+                    break;
+                }
+            }
+            if (!encontrada) return;
+
+            idParaExcluir = id;
+            var d = formatarPartesData(encontrada.data);
+            document.getElementById('texto-confirmar-exclusao').textContent =
+                'DESEJA EXCLUIR A MISSÃO DO DIA ' + d.dataCompleta + ' (' + encontrada.local.toUpperCase() + ')?';
+            document.getElementById('modal-excluir').style.display = 'flex';
+        }
+
+        function fecharModalExcluir() {
+            idParaExcluir = null;
+            document.getElementById('modal-excluir').style.display = 'none';
+        }
+
+        function confirmarExclusao() {
+            if (!idParaExcluir) return;
+            var novaLista = [];
+            for (var i = 0; i < listaMissoes.length; i++) {
+                if (listaMissoes[i].id !== idParaExcluir) {
+                    novaLista.push(listaMissoes[i]);
+                }
+            }
+            listaMissoes = novaLista;
+            salvarDadosStorage();
+            renderizarAgenda();
+            fecharModalExcluir();
+            mostrarAviso('MISSÃO EXCLUÍDA!');
+        }
+
+        /* COMPARTILHAR NO WHATSAPP E COPIAR */
+        function enviarWhatsApp() {
+            var area = document.getElementById('texto-compartilhar');
+            var texto = area.value.trim().toUpperCase();
+            if (!texto) return;
+            area.value = texto;
+            var url = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(texto);
+            window.open(url, '_blank');
+        }
+
+        function copiarTextoAgenda() {
+            var area = document.getElementById('texto-compartilhar');
+            var btn = document.getElementById('btn-copiar-texto');
+            area.value = area.value.toUpperCase();
+            area.select();
+            area.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                btn.textContent = 'COPIADO!';
+                mostrarAviso('COPIADO!');
+                setTimeout(function () {
+                    btn.textContent = 'COPIAR TEXTO';
+                }, 2000);
+            } catch (e) {
+                mostrarAviso('ERRO AO COPIAR');
+            }
+        }
+
+        function mostrarAviso(mensagem) {
+            var toast = document.getElementById('toast');
+            toast.textContent = String(mensagem).toUpperCase();
+            toast.style.display = 'block';
+            clearTimeout(timerToast);
+            timerToast = setTimeout(function () {
+                toast.style.display = 'none';
+            }, 2200);
+        }
+
+        /* LISTENER REDUNDANTE NO BOTÃO + ADICIONAR MISSÃO E INICIALIZAÇÃO */
+        (function iniciarApp() {
+            carregarDados();
+            renderizarAgenda();
+
+            var btnNova = document.getElementById('btn-nova-missao');
+            if (btnNova) {
+                btnNova.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    abrirModalNovaMissao();
+                });
+            }
+
+            var areaCompartilhar = document.getElementById('texto-compartilhar');
+            if (areaCompartilhar) {
+                areaCompartilhar.addEventListener('input', function () {
+                    this.value = this.value.toUpperCase();
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
